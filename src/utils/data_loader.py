@@ -29,10 +29,16 @@ class DataSplitter:
         )
     
     def stratified_split(self):
-        return train_test_split(
+        housing['income_cat'] = pd.cut(housing['median_income'], bins=[0, 1.5, 3, 4.5, 6, np.inf],
+                          labels=[1,2,3,4,5])
+        
+        train_set, test_set = train_test_split(
             self.housing, test_size=self.test_ratio, stratify=self.housing['income_cat'], 
             random_state=self.random_state
         )
+        for set_ in [train_set, test_set]:
+            set_.drop('income_cat', axis=1, inplace=True)
+        return train_set, test_set
     
     def shuffle_and_split(self):
         np.random.seed(self.random_state)
@@ -42,4 +48,5 @@ class DataSplitter:
         train_indices = shuffle_indices[test_set_size:]
         return self.housing.iloc[train_indices], self.housing.iloc[test_indicess]
     
-    
+housing = load_data()
+train_set, test_set = DataSplitter(housing).stratified_split()
