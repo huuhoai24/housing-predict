@@ -1,7 +1,11 @@
-from utils.transformers import *
+from src.features.transformers import *
 from sklearn.compose import ColumnTransformer, make_column_selector
+from src.config.settings import config
 
-cluster_simil = ClusterSimilarity(n_cluster=10, gamma=1.0, random_state=42)
+cluster_simil = ClusterSimilarity(
+    n_clusters=config.N_CLUSTERS, 
+    gamma=config.GAMMA, 
+    random_state=config.RANDOM_STATE)
 
 preprocessing = ColumnTransformer([
     ("bedrooms_ratio", ratio_pipeline(), ["total_bedrooms", "total_rooms"]),

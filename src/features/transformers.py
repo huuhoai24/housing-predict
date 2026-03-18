@@ -40,12 +40,12 @@ def num_pipeline():
 
 @dataclass
 class ClusterSimilarity(BaseEstimator, TransformerMixin):
-    n_cluster:int = 10
+    n_clusters:int = 10
     gamma: float = 1.0
     random_state: int = 42
 
     def fit(self, X, y=None, sample_weight=None):
-        self.kmeans_ = KMeans(self.n_cluster, random_state=self.random_state)
+        self.kmeans_ = KMeans(self.n_clusters, random_state=self.random_state)
         self.kmeans_.fit(X, sample_weight=sample_weight)
         return self
     
@@ -53,5 +53,5 @@ class ClusterSimilarity(BaseEstimator, TransformerMixin):
         return rbf_kernel(X, self.kmeans_.cluster_centers_, gamma=self.gamma)
 
     def get_feature_names_out(self, names=None):
-        return [f'Cluster {i} similarity' for i in range(self.n_cluster)]
+        return [f'Cluster {i} similarity' for i in range(self.n_clusters)]
 
