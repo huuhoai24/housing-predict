@@ -65,19 +65,3 @@ jupyter notebook notebooks/01_eda.ipynb
 jupyter notebook notebooks/training_result.ipynb
 ```
 
-### Data Flow (High-level)
-
-1. `load_data()` downloads `housing.tgz` if not already available.
-2. `DataSplitter` performs train/test split (preferably stratified by income categories).
-3. `preprocessing` creates ratio features, geo-cluster similarity, log transforms, and encodes categorical variables.
-4. Random Forest is trained via `sklearn.pipeline.make_pipeline`.
-5. Model is serialized using `joblib`.
-
-### Key Configuration
-
-Core parameters are defined in `src/config/settings.py`:
-
-* `TEST_SIZE`, `RANDOM_STATE`
-* `N_CLUSTERS`, `GAMMA`
-* `RF_N_ESTIMATORS`, `RF_MAX_DEPTH`
-* `MODEL_FILENAME`
